@@ -1,0 +1,212 @@
+.app-layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Sidebar wrapper ── */
+.sidebar-wrap { height: 100%; }
+
+@media (max-width: 768px) {
+  .sidebar-wrap {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    z-index: 600;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+  .sidebar-wrap.open { transform: translateX(0); }
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+@media (max-width: 768px) {
+  .sidebar-backdrop {
+    display: block;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 500;
+    backdrop-filter: blur(2px);
+  }
+}
+
+/* ── Main area ── */
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* ── Top bar ── */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.75rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.hamburger-btn {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 4px;
+  flex-shrink: 0;
+}
+.hamburger-btn span {
+  display: block;
+  width: 22px; height: 2px;
+  background: var(--dark);
+  border-radius: 2px;
+}
+@media (max-width: 768px) {
+  .hamburger-btn { display: flex; }
+}
+
+/* ── Search form ── */
+.search-form {
+  flex: 1;
+  display: flex;
+  gap: 0.6rem;
+  max-width: 520px;
+}
+.search-input-wrap {
+  flex: 1;
+  position: relative;
+}
+.search-icon-inner {
+  position: absolute;
+  left: 14px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  pointer-events: none;
+  color: var(--muted);
+}
+.search-input {
+  width: 100%;
+  padding: 10px 16px 10px 40px;
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  font-family: var(--font);
+  font-size: 0.88rem;
+  background: var(--white);
+  color: var(--dark);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.search-input:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(232,52,74,0.1);
+}
+.search-input::placeholder { color: var(--muted); }
+.search-submit {
+  background: var(--pink);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 0 20px;
+  font-family: var(--font);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s, transform 0.15s;
+}
+.search-submit:hover { background: #d02a40; transform: translateY(-1px); }
+
+/* ── Notif button ── */
+.notif-btn {
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: box-shadow 0.2s;
+}
+.notif-btn:hover { box-shadow: var(--shadow); }
+.notif-dot {
+  position: absolute;
+  top: 8px; right: 8px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--pink);
+  border: 2px solid var(--white);
+}
+
+/* ── Scrollable page content ── */
+.page-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.75rem 1.75rem calc(var(--player-h) + 1.5rem);
+}
+
+/* ── Results / Reco section ── */
+.results-section { margin-bottom: 2rem; }
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+.section-header h2 { font-size: 1rem; font-weight: 700; }
+.see-all {
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  transition: color 0.15s;
+}
+.see-all:hover { color: var(--pink); }
+
+/* ── Artist / Reco grid ── */
+.reco-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+/* ── Spinner ── */
+.spinner-wrap {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.spinner-dots {
+  display: inline-flex;
+  gap: 6px;
+  margin-bottom: 0.75rem;
+}
+.spinner-dots span {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--pink);
+  animation: dotBounce 1.2s infinite ease-in-out;
+}
+.spinner-dots span:nth-child(2) { animation-delay: 0.2s; }
+.spinner-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dotBounce {
+  0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+  40%            { opacity: 1;   transform: scale(1); }
+}
+
+/* ── Empty state ── */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--muted);
+}
+.empty-icon { font-size: 2.8rem; margin-bottom: 0.75rem; }
