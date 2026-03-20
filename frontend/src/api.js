@@ -1,8 +1,13 @@
 import axios from 'axios';
 
-// All requests go to our Node.js backend (proxied in dev via package.json "proxy")
+// Use full backend URL in production, relative URL in development
+const isProduction = process.env.NODE_ENV === 'production';
+const baseURL = isProduction 
+  ? 'https://melodiabackend.vercel.app/api/music'
+  : '/api/music';
+
 const api = axios.create({
-  baseURL: '/api/music',
+  baseURL,
   timeout: 10000,
 });
 
